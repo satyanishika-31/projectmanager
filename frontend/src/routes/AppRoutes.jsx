@@ -31,8 +31,8 @@ const PublicRoute = ({ children }) => {
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* Public Authentication Routes */}
-      <Route path="/" element={<PublicRoute><Landing /></PublicRoute>} />
+      {/* Public Home & Authentication Routes */}
+      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
       <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
 

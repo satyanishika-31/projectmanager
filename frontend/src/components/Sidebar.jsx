@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   FolderKanban,
@@ -14,6 +14,7 @@ import {
   Settings,
   X,
   Layers,
+  Home,
 } from 'lucide-react';
 import { useProject } from '../context/ProjectContext';
 
@@ -72,8 +73,13 @@ const Sidebar = ({ isOpen, onClose }) => {
       >
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-6 border-b border-slate-800/80 bg-slate-950">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#923b5b] to-[#b87591] flex items-center justify-center text-white font-black text-sm shadow-md shadow-[#923b5b]/30">
+          <Link
+            to="/"
+            onClick={() => onClose && onClose()}
+            className="flex items-center gap-2.5 group"
+            title="Go to Home Screen"
+          >
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#923b5b] to-[#b87591] flex items-center justify-center text-white font-black text-sm shadow-md shadow-[#923b5b]/30 group-hover:scale-105 transition">
               P
             </div>
             <div>
@@ -84,7 +90,7 @@ const Sidebar = ({ isOpen, onClose }) => {
                 Agile Suite
               </span>
             </div>
-          </div>
+          </Link>
           <button
             onClick={onClose}
             className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 lg:hidden"
@@ -135,9 +141,20 @@ const Sidebar = ({ isOpen, onClose }) => {
         </nav>
 
         {/* Footer info */}
-        <div className="p-4 border-t border-slate-800/80 bg-slate-950/80 text-[11px] text-slate-400">
-          <p className="font-semibold text-slate-300">ProjectPulse Capstone</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">MERN Agile Suite v1.0</p>
+        <div className="p-3 border-t border-slate-800/80 bg-slate-950/80 space-y-2.5">
+          <Link
+            to="/"
+            onClick={() => onClose && onClose()}
+            className="flex items-center justify-center gap-2.5 px-3 py-3 rounded-xl text-sm font-bold text-white bg-[#923b5b] hover:bg-[#a94b6d] border border-[#b87591] shadow-lg shadow-[#923b5b]/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0b5ca] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+            title="Return to the home screen"
+          >
+            <Home className="w-5 h-5 shrink-0" />
+            <span>Back to Home</span>
+          </Link>
+          <div className="px-1 text-[11px] text-slate-400">
+            <p className="font-semibold text-slate-300">ProjectPulse Capstone</p>
+            <p className="text-[10px] text-slate-400 mt-0.5">MERN Agile Suite v1.0</p>
+          </div>
         </div>
       </aside>
     </>

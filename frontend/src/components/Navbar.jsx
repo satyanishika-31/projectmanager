@@ -14,6 +14,7 @@ import {
   AlertCircle,
   MessageSquare,
   Clock,
+  Home,
   Plus,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -291,6 +292,14 @@ const Navbar = ({ onToggleSidebar }) => {
                 <p className="text-xs font-bold text-slate-900 truncate">{user?.name}</p>
                 <p className="text-[11px] text-slate-500 truncate">{user?.email}</p>
               </div>
+              <Link
+                to="/"
+                onClick={() => setShowUserMenu(false)}
+                className="px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2"
+              >
+                <Home className="w-4 h-4 text-slate-400" />
+                Home Screen
+              </Link>
               <Link
                 to="/profile"
                 onClick={() => setShowUserMenu(false)}
